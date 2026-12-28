@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-113939-7471-SingleSheetComponentsAndRootedIsingCumulantFailure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "834ad2ad152a4d4757a955b2228fc4f538d39870c4fce309cd9b78f59b424598",
+      "source": {
+        "revision": "340d3aaf5f48f39a1946025785b6afbb262b0c66",
+        "path": "README.md",
+        "sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d",
+        "authors": [
+          "Xu Cao",
+          "Wenxuan Xiao"
+        ],
+        "locator": "Section 8, page 18, second paragraph, first question on isolated one-sheet components",
+        "prior_credit": "Watanabe proposed a rooted comparison for distinct marks and discussed a stronger version allowing repetitions. Cao and Xiao proved simultaneous strict comparison with high probability and gave the obstruction from a single-sheet component."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed finite connected loopless multigraph $G=(V,E)$ of cycle rank $|E|-|V|+1\\ge 2$, take a random $m$-sheeted lift $\\pi:H\\to G$. Let $S_m$ be the event that some connected component of $H$ maps isomorphically to $G$ under $\\pi$. Let $F_m$ be the event that strict rooted cumulant comparison fails for at least one choice of the data below. Is $\\displaystyle\\lim_{m\\to\\infty}\\frac{\\Pr(F_m)}{\\Pr(S_m)}=1$?",
+          "title": "Single-sheet components and failure of strict rooted Ising cumulant comparison on random lifts",
+          "value": "This asks whether almost every failure of strict comparison on a large random lift comes from an isolated copy of the base graph."
+        },
+        "zh": {
+          "statement": "固定任意有限连通无自环多重图 $G=(V,E)$，设其圈秩 $|E|-|V|+1\\ge 2$。取随机 $m$ 层覆盖 $\\pi:H\\to G$。记 $S_m$ 为 $H$ 中存在经 $\\pi$ 同构映到 $G$ 的连通分支这一事件，$F_m$ 为下述严格有根累积量比较至少对一组数据失效这一事件。是否有 $\\displaystyle\\lim_{m\\to\\infty}\\frac{\\Pr(F_m)}{\\Pr(S_m)}=1$？",
+          "title": "随机覆盖中的单层分支与伊辛模型严格有根累积量比较的失效概率",
+          "value": "这一问题将判明，在严格比较失效的大型随机覆盖中，是否几乎总能找到一个孤立的基图副本。"
+        }
+      }
+    }
+  }
 }
