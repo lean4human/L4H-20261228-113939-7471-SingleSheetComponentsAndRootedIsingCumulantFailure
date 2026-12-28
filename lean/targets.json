@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "834ad2ad152a4d4757a955b2228fc4f538d39870c4fce309cd9b78f59b424598",
-      "source": {
-        "revision": "340d3aaf5f48f39a1946025785b6afbb262b0c66",
-        "path": "README.md",
-        "sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d",
-        "authors": [
-          "Xu Cao",
-          "Wenxuan Xiao"
-        ],
-        "locator": "Section 8, page 18, second paragraph, first question on isolated one-sheet components",
-        "prior_credit": "Watanabe proposed a rooted comparison for distinct marks and discussed a stronger version allowing repetitions. Cao and Xiao proved simultaneous strict comparison with high probability and gave the obstruction from a single-sheet component."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed finite connected loopless multigraph $G=(V,E)$ of cycle rank $|E|-|V|+1\\ge 2$, take a random $m$-sheeted lift $\\pi:H\\to G$. Let $S_m$ be the event that some connected component of $H$ maps isomorphically to $G$ under $\\pi$. Let $F_m$ be the event that strict rooted cumulant comparison fails for at least one choice of the data below. Is $\\displaystyle\\lim_{m\\to\\infty}\\frac{\\Pr(F_m)}{\\Pr(S_m)}=1$?",
@@ -36,7 +23,44 @@
           "title": "随机覆盖中的单层分支与伊辛模型严格有根累积量比较的失效概率",
           "value": "这一问题将判明，在严格比较失效的大型随机覆盖中，是否几乎总能找到一个孤立的基图副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A tree has only trivial lifts. Proposition 6.2 settles cycle rank one exactly. At rank two the known matching order leaves the coefficient undecided. The single root spin has no averaging factor. Repetitions may include the root. The value at zero sheets is irrelevant to the limit.",
+        "correspondence": {
+          "conclusion": "The probability of any failure divided by the probability of a one-sheet component tends to one. The question concerns the leading term, including its coefficient.",
+          "correspondence": "One permutation per edge gives equally likely wirings. The common denominator cancels. A section respected by each matching gives an entire connected component by local bijectivity and connectedness of the base, and any one-sheet component gives such a section. At a root on it, independence of the other components gives equality. After relabelling along a spanning tree, a section is a common fixed point of the remaining independent permutations. The first two inclusion-exclusion terms in Section 6.1 give leading coefficient one and power one minus the cycle rank for this event at ranks at least two. Thus the limit asks exactly that failures without such a component have smaller order. The order index in the file starts at zero, one below the paper index.",
+          "definitions": "Equations (1.1) and (1.2) specify the signed zero-field cumulant comparison. A spin is fixed at the root location as an observable. Every other argument sums the spins in one fibre. Each block in the partition formula contributes a separately normalized joint moment. The partition runs over positions so repetitions are retained.",
+          "hypotheses": "The base stays fixed as the sheet count tends to infinity. Theorem 1.1 treats ranks at least two. Parallel edges have distinct indices and one orientation each. Constancy of every Boolean function constant along edges characterizes connectedness. All couplings are finite and positive. The lift can be disconnected.",
+          "reviewer": "site-review-Ccn7y1MGm_xZ19DBpRdmT1cfiranEvY0kZIZCDb-vbc",
+          "scope": "Only the first question of this paragraph. The following question on the scale of the first zero is separate. The earlier weak comparison for individual covers does not impose this limit.",
+          "source_statement": "The first question in the second paragraph of Section 8 asks if isolated one-sheet components account for the leading failure probability of strict rooted comparison at every cycle rank."
+        },
+        "dependencies": "Mathlib finite functions and permutations, finite sums and products, real exponential, filters and real limits. The joint cumulant uses the ordinary moment and partition formula. Sections 1 and 6 of the selected paper specify the probability space and obstruction.",
+        "domains": "Finite labelled vertices, edges and sheets. Spins use Boolean values mapped to the two signs. Joint cumulants use a finite sum over index partitions with the signed factorial coefficients. Each positive even order and each mark list are quantified within the strict event.",
+        "evidence": {
+          "audit_sha256": "b82e63ef411042a4c24cc89958dd69bc66ee095e0e7cea0a2b6b4b1b548f4e85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "363fad7dd3385f03d72a2d7e2485d4deb1adb9862075bba16433815204780b6c"
+        },
+        "nonvacuity": "Two vertices joined by three parallel edges have cycle rank two. Identity matchings admit a section at every positive sheet count. On two sheets, a swap and two identity matchings admit none. Both partition functions are sums of positive terms over nonempty spin spaces.",
+        "preparer": "site-publication-340d3aaf5f48f39a1946025785b6afbb262b0c66",
+        "reviewer": "site-review-Ccn7y1MGm_xZ19DBpRdmT1cfiranEvY0kZIZCDb-vbc",
+        "source_sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d",
+        "target_digest": "834ad2ad152a4d4757a955b2228fc4f538d39870c4fce309cd9b78f59b424598"
+      },
+      "source": {
+        "authors": [
+          "Xu Cao",
+          "Wenxuan Xiao"
+        ],
+        "locator": "Section 8, page 18, second paragraph, first question on isolated one-sheet components",
+        "path": "README.md",
+        "prior_credit": "Watanabe proposed a rooted comparison for distinct marks and discussed a stronger version allowing repetitions. Cao and Xiao proved simultaneous strict comparison with high probability and gave the obstruction from a single-sheet component.",
+        "revision": "340d3aaf5f48f39a1946025785b6afbb262b0c66",
+        "sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d"
+      },
+      "state": "ready",
+      "target_digest": "834ad2ad152a4d4757a955b2228fc4f538d39870c4fce309cd9b78f59b424598"
     }
   }
 }
