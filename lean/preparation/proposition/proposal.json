@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "isolated one-sheet components",
+      "id": "sheet",
+      "lean_fragment": "∃ s : Fin n → Fin m, ∀ a, w a (s (u a)) = s (v a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "leading failure probability",
+      "id": "leading",
+      "lean_fragment": "Tendsto (failureRatio u v) atTop (𝓝 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strict rooted comparison",
+      "id": "comparison",
+      "lean_fragment": "∀ J : Fin e → ℝ, (∀ a, 0 < J a) →\n  ∀ (k : ℕ) (b : Fin (2 * k + 2) → Fin n) (t : Fin m),\n    (-1 : ℝ) ^ k * jointCum (baseMass u v J) (fun i s => isingSpin (s (b i))) <\n    (-1 : ℝ) ^ k * jointCum (liftMass u v J w) (fun i s =>\n      if i.val = 0 then isingSpin (s (b i, t))\n      else ∑ j : Fin m, isingSpin (s (b i, j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at every rank",
+      "id": "rank",
+      "lean_fragment": "connectedBase u v → (∀ a, u a ≠ v a) → n + 1 ≤ e →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-340d3aaf5f48f39a1946025785b6afbb262b0c66",
+  "reading": {
+    "en": {
+      "contribution": "The formulation counts the two events in the same space of independent permutations. It uses the moment formula over partitions of the marked positions to allow repeated sites.",
+      "credit": "Watanabe discussed repeated marks. Cao and Xiao proved a simultaneous comparison for typical lifts and gave a lower bound from common fixed points.",
+      "motivation": "A component that repeats the base forces equality at its roots. Among the rare failures on large lifts, how often can this explanation be missing?",
+      "statement": "For each fixed finite connected loopless multigraph $G=(V,E)$ of cycle rank $|E|-|V|+1\\ge 2$, take a random $m$-sheeted lift $\\pi:H\\to G$. Let $S_m$ be the event that some connected component of $H$ maps isomorphically to $G$ under $\\pi$. Let $F_m$ be the event that strict rooted cumulant comparison fails for at least one choice of the data below. Is $\\displaystyle\\lim_{m\\to\\infty}\\frac{\\Pr(F_m)}{\\Pr(S_m)}=1$?",
+      "title": "Single-sheet components and failure of strict rooted Ising cumulant comparison on random lifts"
+    },
+    "zh": {
+      "contribution": "题面在同一个独立置换样本空间中计算两个事件的大小，按标记位置的集合划分计算累积量，允许同一顶点反复出现。",
+      "credit": "Watanabe 讨论了重复标记。Cao 和 Xiao 证明了随机覆盖以高概率同时满足严格比较，并利用公共不动点给出失效概率的下界。",
+      "motivation": "一个与基图同构的单层分支会使其上的根取到等号。大型覆盖中，严格比较偶尔失效，有多少次无法用这种分支解释？",
+      "statement": "固定任意有限连通无自环多重图 $G=(V,E)$，设其圈秩 $|E|-|V|+1\\ge 2$。取随机 $m$ 层覆盖 $\\pi:H\\to G$。记 $S_m$ 为 $H$ 中存在经 $\\pi$ 同构映到 $G$ 的连通分支这一事件，$F_m$ 为下述严格有根累积量比较至少对一组数据失效这一事件。是否有 $\\displaystyle\\lim_{m\\to\\infty}\\frac{\\Pr(F_m)}{\\Pr(S_m)}=1$？",
+      "title": "随机覆盖中的单层分支与伊辛模型严格有根累积量比较的失效概率"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-113939-7471-SingleSheetComponentsAndRootedIsingCumulantFailure",
+  "review_scope": {
+    "boundary_cases": "A tree has only trivial lifts. Proposition 6.2 settles cycle rank one exactly. At rank two the known matching order leaves the coefficient undecided. The single root spin has no averaging factor. Repetitions may include the root. The value at zero sheets is irrelevant to the limit.",
+    "correspondence": {
+      "conclusion": "The probability of any failure divided by the probability of a one-sheet component tends to one. The question concerns the leading term, including its coefficient.",
+      "correspondence": "One permutation per edge gives equally likely wirings. The common denominator cancels. A section respected by each matching gives an entire connected component by local bijectivity and connectedness of the base, and any one-sheet component gives such a section. At a root on it, independence of the other components gives equality. After relabelling along a spanning tree, a section is a common fixed point of the remaining independent permutations. The first two inclusion-exclusion terms in Section 6.1 give leading coefficient one and power one minus the cycle rank for this event at ranks at least two. Thus the limit asks exactly that failures without such a component have smaller order. The order index in the file starts at zero, one below the paper index.",
+      "definitions": "Equations (1.1) and (1.2) specify the signed zero-field cumulant comparison. A spin is fixed at the root location as an observable. Every other argument sums the spins in one fibre. Each block in the partition formula contributes a separately normalized joint moment. The partition runs over positions so repetitions are retained.",
+      "hypotheses": "The base stays fixed as the sheet count tends to infinity. Theorem 1.1 treats ranks at least two. Parallel edges have distinct indices and one orientation each. Constancy of every Boolean function constant along edges characterizes connectedness. All couplings are finite and positive. The lift can be disconnected.",
+      "reviewer": "site-review-Ccn7y1MGm_xZ19DBpRdmT1cfiranEvY0kZIZCDb-vbc",
+      "scope": "Only the first question of this paragraph. The following question on the scale of the first zero is separate. The earlier weak comparison for individual covers does not impose this limit.",
+      "source_statement": "The first question in the second paragraph of Section 8 asks if isolated one-sheet components account for the leading failure probability of strict rooted comparison at every cycle rank."
+    },
+    "dependencies": "Mathlib finite functions and permutations, finite sums and products, real exponential, filters and real limits. The joint cumulant uses the ordinary moment and partition formula. Sections 1 and 6 of the selected paper specify the probability space and obstruction.",
+    "domains": "Finite labelled vertices, edges and sheets. Spins use Boolean values mapped to the two signs. Joint cumulants use a finite sum over index partitions with the signed factorial coefficients. Each positive even order and each mark list are quantified within the strict event.",
+    "nonvacuity": "Two vertices joined by three parallel edges have cycle rank two. Identity matchings admit a section at every positive sheet count. On two sheets, a swap and two identity matchings admit none. Both partition functions are sums of positive terms over nonempty spin spaces.",
+    "preparer": "site-publication-340d3aaf5f48f39a1946025785b6afbb262b0c66",
+    "reviewer": "site-review-Ccn7y1MGm_xZ19DBpRdmT1cfiranEvY0kZIZCDb-vbc",
+    "source_sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d",
+    "target_digest": "834ad2ad152a4d4757a955b2228fc4f538d39870c4fce309cd9b78f59b424598"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xu Cao",
+      "Wenxuan Xiao"
+    ],
+    "locator": "Section 8, page 18, second paragraph, first question on isolated one-sheet components",
+    "path": "README.md",
+    "prior_credit": "Watanabe proposed a rooted comparison for distinct marks and discussed a stronger version allowing repetitions. Cao and Xiao proved simultaneous strict comparison with high probability and gave the obstruction from a single-sheet component.",
+    "revision": "340d3aaf5f48f39a1946025785b6afbb262b0c66",
+    "sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d"
+  },
+  "source_digest": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d",
+  "sources": {
+    "README.md": {
+      "sha256": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Fintype.Powerset\n\nopen scoped Classical\nopen Filter Topology\n\nabbrev LiftWiring (e m : ℕ) := Fin e → Equiv.Perm (Fin m)\n\ndef connectedBase {n e : ℕ} (u v : Fin e → Fin n) : Prop :=\n  0 < n ∧ ∀ f : Fin n → Bool, (∀ a, f (u a) = f (v a)) → ∀ x y, f x = f y\n\ndef hasSingleSheet {n e m : ℕ} (u v : Fin e → Fin n) (w : LiftWiring e m) : Prop :=\n  ∃ s : Fin n → Fin m, ∀ a, w a (s (u a)) = s (v a)\n\nnoncomputable def isingSpin (b : Bool) : ℝ := if b then 1 else -1\n\nnoncomputable def baseMass {n e : ℕ} (u v : Fin e → Fin n) (J : Fin e → ℝ)\n    (s : Fin n → Bool) : ℝ :=\n  Real.exp (∑ a, J a * isingSpin (s (u a)) * isingSpin (s (v a)))\n\nnoncomputable def liftMass {n e m : ℕ} (u v : Fin e → Fin n) (J : Fin e → ℝ)\n    (w : LiftWiring e m) (s : Fin n × Fin m → Bool) : ℝ :=\n  Real.exp (∑ a, ∑ t : Fin m,\n    J a * isingSpin (s (u a, t)) * isingSpin (s (v a, w a t)))\n\ndef indexPartition {d : ℕ} (p : Finset (Finset (Fin d))) : Prop :=\n  (∀ b ∈ p, b.Nonempty) ∧ ∀ i : Fin d, ∃! b, b ∈ p ∧ i ∈ b\n\nnoncomputable def jointCum {S : Type} [Fintype S] {d : ℕ}\n    (mass : S → ℝ) (X : Fin d → S → ℝ) : ℝ :=\n  ∑ p ∈ Finset.univ.filter (indexPartition (d := d)),\n    (-1 : ℝ) ^ (p.card - 1) * (Nat.factorial (p.card - 1) : ℝ) *\n      ∏ b ∈ p, (∑ s, mass s * ∏ i ∈ b, X i s) / (∑ s, mass s)\n\ndef strictAtAllRoots {n e m : ℕ} (u v : Fin e → Fin n) (w : LiftWiring e m) : Prop :=\n  ∀ J : Fin e → ℝ, (∀ a, 0 < J a) →\n  ∀ (k : ℕ) (b : Fin (2 * k + 2) → Fin n) (t : Fin m),\n    (-1 : ℝ) ^ k * jointCum (baseMass u v J) (fun i s => isingSpin (s (b i))) <\n    (-1 : ℝ) ^ k * jointCum (liftMass u v J w) (fun i s =>\n      if i.val = 0 then isingSpin (s (b i, t))\n      else ∑ j : Fin m, isingSpin (s (b i, j)))\n\nnoncomputable def failureRatio {n e : ℕ} (u v : Fin e → Fin n) (m : ℕ) : ℝ :=\n  ((Finset.univ.filter (fun w : LiftWiring e m => ¬ strictAtAllRoots u v w)).card : ℝ) /\n  ((Finset.univ.filter (fun w : LiftWiring e m => hasSingleSheet u v w)).card : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n e : ℕ) (u v : Fin e → Fin n),\n    connectedBase u v → (∀ a, u a ≠ v a) → n + 1 ≤ e →\n    Tendsto (failureRatio u v) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "834ad2ad152a4d4757a955b2228fc4f538d39870c4fce309cd9b78f59b424598"
+  },
+  "target_id": "proposition"
+}

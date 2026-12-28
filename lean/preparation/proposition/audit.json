@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At positive sheet count identity matchings always admit a section. Different sections agreeing at one base vertex agree everywhere, verified in Lean.",
+      "clause": "sheet",
+      "conclusion": "The denominator counts wirings with at least one section, regardless of how many disjoint sections a wiring contains.",
+      "definitions": "A section is an indexed choice of one vertex per fibre, respected by all distinct edge permutations, including each parallel edge.",
+      "dependencies": "Section 6.1 supplies the spanning-tree relabeling and identifies the section event with a common fixed point; Lean verifies the fixed-point tuple counts.",
+      "hypotheses": "Connected base and bijective edge matchings ensure a respected section is an isolated full connected component, and every such component gives a section.",
+      "nonvacuity": "The identity wiring verifies strict positivity of the section-event count for all positive sheet counts.",
+      "quantifiers": "At each finite sheet count, a single global assignment of one sheet label to each base vertex is quantified before testing every edge.",
+      "scope_and_credit": "The event concerns the canonical covering projection, with no requirement that the complete lifted graph be connected.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cycle rank two the written order estimate matches the isolated component scale, but the probability ratio requires a strictly sharper result.",
+      "clause": "leading",
+      "conclusion": "The target requires the ratio of failure probability to isolated-section probability to converge to one, including the leading constant.",
+      "definitions": "All edge-permutation tuples have equal probability. Dividing both event counts by their total cancels exactly in the ratio.",
+      "dependencies": "Theorem 1.1 and Section 6.1 give the existing bounds, while Section 8 explicitly asks about the exact leading failure term.",
+      "hypotheses": "At positive sheet counts the original denominator is strictly positive, and the tail limit is unaffected by the zero-sheet convention.",
+      "nonvacuity": "Lean verifies the isolated-event asymptotic in the independent cotree model via first and second factorial moments, and checks the probability normalization.",
+      "quantifiers": "The graph and its cycle rank are fixed first. The natural number of sheets alone tends to infinity.",
+      "scope_and_credit": "The strict rooted comparison failure event here is distinct from the first-zero failure event studied in Theorem 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean indexes order as two times k plus two, so k zero is the two-point condition and the sign agrees with the source after shifting indices.",
+      "clause": "comparison",
+      "conclusion": "The frozen strict inequality is the signed upper cumulant greater than the signed base cumulant. Its logical negation defines at least one failure.",
+      "definitions": "The numbered partition formula uses a joint normalized moment for each block, with the usual signed factorial coefficient. The root is a single spin.",
+      "dependencies": "Equations 1.1 and 1.2 fix the exact comparison. Watanabe's Remark 12.7 uses the same repeated-mark observables with a weak inequality.",
+      "hypotheses": "The same finite strictly positive couplings are pulled back. Repetitions, including copies of the root label later in the list, are allowed.",
+      "nonvacuity": "Lean verifies both partition functions are positive over their nonempty Boolean spin spaces, with no possible zero normalization.",
+      "quantifiers": "One wiring must satisfy the comparison simultaneously for every coupling, every positive even order, every ordered mark list and every lifted root.",
+      "scope_and_credit": "Watanabe's distinct-mark Conjecture 12.5 is properly credited as antecedent; the random strict question is due to Cao and Xiao.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tree and unicyclic graph are excluded. Written Proposition 6.2 separately gives exact rank-one strictness behavior.",
+      "clause": "rank",
+      "conclusion": "The limit is asserted for each eligible graph, with no bound uniform across all choices of the base graph demanded.",
+      "definitions": "An edge-preserving Boolean function is constant precisely when the nonempty graph is connected. Distinct edge labels implement parallel edges.",
+      "dependencies": "Theorem 1.1 describes the rank-at-least-two regime; Section 6.2 establishes the rank-one comparison separately.",
+      "hypotheses": "No loops are permitted. The natural lower bound on the edge count is equivalent to cycle rank at least two for the connected nonempty base.",
+      "nonvacuity": "The two-vertex graph with three distinct parallel edges meets the stated rank condition and demonstrates the domain is inhabited.",
+      "quantifiers": "All finite vertex and edge counts and both edge endpoint maps are quantified before the connectivity and rank assumptions.",
+      "scope_and_credit": "The phrase at every rank extends the main regime, retaining the source's explicit treatment of rank one and the absence of a tree case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "363fad7dd3385f03d72a2d7e2485d4deb1adb9862075bba16433815204780b6c",
+  "repository": "lean4human/L4H-20261228-113939-7471-SingleSheetComponentsAndRootedIsingCumulantFailure",
+  "reviewer_operation": "site-review-Ccn7y1MGm_xZ19DBpRdmT1cfiranEvY0kZIZCDb-vbc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The selected leaf's first question identifies the leading failure probability of strict rooted comparison and the isolated one-sheet event. The four clauses retain both events, all comparison quantifiers, and the limiting range motivated by Theorem 1.1. The next sentence asks a separate first-zero scale question.",
+  "source_digest": "c37530df2950e381b9433d45a3d2c8c5e7a9fb16ea70c77e48c9b3063d6d8e0d",
+  "target_id": "proposition"
+}
